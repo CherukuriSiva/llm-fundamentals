@@ -20,7 +20,7 @@ Visual idea: your face on the left, the `training_loop` or `llm_workflow` diagra
 
 ## Description
 
-Paste this, then replace the bracketed placeholders.
+Paste this as it is. The repository link is already filled in.
 
 ```text
 How do large language models like ChatGPT actually produce an answer? In this video I build a tiny GPT-style language model in Python and PyTorch, train it on my laptop, and trace one question through it: "What is the capital of India?" → "New Delhi".
@@ -38,7 +38,7 @@ You'll learn:
 • Autoregressive generation: one token at a time
 • Why language models hallucinate
 
-Code (free, runs on a laptop): [GITHUB LINK]
+Code (free, runs on a laptop): https://github.com/CherukuriSiva/llm-fundamentals
 
 This is an educational mini model, not a production LLM. Real LLMs use the same core ideas at a vastly larger scale, plus many more techniques.
 
@@ -75,7 +75,7 @@ Thanks for watching! Which topic should video 2 cover?
 1) How neural networks learn (gradients, step by step)
 2) Attention explained with real numbers
 3) Building the Transformer block by block
-Code: [GITHUB LINK]
+Code: https://github.com/CherukuriSiva/llm-fundamentals
 ```
 
 ## Before you publish
