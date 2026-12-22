@@ -1,0 +1,13 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+checkpoints/*.pt
+checkpoints/*.json
+!checkpoints/.gitkeep
+# Archify delivery receipts (regenerated on each finalize)
+diagrams/interactive/*.browser-check.json
+diagrams/interactive/*.delivery.json
+diagrams/interactive/*.finalize*.json
+diagrams/interactive/review-*/

@@ -1,0 +1,10 @@
+flowchart TB
+    subgraph TRAIN["Training (weights change)"]
+        direction TB
+        T1["prompt + correct answer"] --> T2["model.train()"] --> T3["forward pass"] --> T4["loss vs targets"] --> T5["loss.backward()"] --> T6["optimizer.step()"]
+    end
+    subgraph INFER["Inference (weights frozen)"]
+        direction TB
+        I1["prompt only"] --> I2["model.eval()"] --> I3["torch.no_grad()"] --> I4["forward pass"] --> I5["pick next token, repeat"]
+    end
+    TRAIN -->|save checkpoint / load checkpoint| INFER

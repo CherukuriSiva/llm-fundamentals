@@ -1,0 +1,13 @@
+flowchart TB
+    IDs["token IDs (1, T)"] --> EMB["token embedding + position embedding (1, T, 32)"]
+    EMB --> N1
+    subgraph BLOCK["Transformer block (x 2)"]
+        N1["LayerNorm"] --> ATT["masked multi-head self-attention (4 heads)"]
+        ATT --> R1(("+ residual"))
+        R1 --> N2["LayerNorm"]
+        N2 --> FF["feed-forward 32 -> 128 -> 32 (GELU)"]
+        FF --> R2(("+ residual"))
+    end
+    R2 --> FN["final LayerNorm"]
+    FN --> HEAD["output projection (Linear 32 -> vocab_size)"]
+    HEAD --> LOG["logits (1, T, vocab_size)"]

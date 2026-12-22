@@ -1,0 +1,6 @@
+flowchart LR
+    Z["1. optimizer.zero_grad()<br/>clear old gradients"] --> F["2. logits = model(inputs)<br/>forward pass"]
+    F --> L["3. loss = cross_entropy(logits, targets)"]
+    L --> B["4. loss.backward()<br/>compute gradients"]
+    B --> U["5. optimizer.step()<br/>update parameters"]
+    U -->|repeat| Z

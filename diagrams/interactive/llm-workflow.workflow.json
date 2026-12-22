@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "diagram_type": "workflow",
+  "meta": {
+    "title": "How the mini LLM answers and learns",
+    "locale": "en",
+    "quality_profile": "showcase",
+    "output": "llm-fundamentals/diagrams/interactive/llm-workflow.html",
+    "legend": {
+      "mode": "auto",
+      "entries": {
+        "external": { "label": "Text in / out" },
+        "frontend": { "label": "Tokenizer" },
+        "backend": { "label": "Model layers" },
+        "messagebus": { "label": "Decoding" },
+        "database": { "label": "Training data" },
+        "cloud": { "label": "Training step" }
+      }
+    }
+  },
+  "lanes": [
+    { "id": "io", "label": "Text" },
+    { "id": "model", "label": "Model forward pass" },
+    { "id": "decode", "label": "Decoding loop" },
+    { "id": "train", "label": "Training (offline)", "variant": "exception" }
+  ],
+  "mainPath": ["prompt", "tokenizer", "embed", "blocks", "head", "softmax", "pick", "answer"],
+  "nodes": [
+    { "id": "prompt", "lane": "io", "col": 0, "type": "external", "label": "Prompt", "sublabel": "capital of India?" },
+    { "id": "tokenizer", "lane": "io", "col": 1, "type": "frontend", "label": "Tokenizer", "sublabel": "words to IDs" },
+    { "id": "answer", "lane": "io", "col": 5, "type": "external", "label": "Answer", "sublabel": "New Delhi" },
+    { "id": "embed", "lane": "model", "col": 2, "type": "backend", "label": "Embeddings", "sublabel": "token + position" },
+    { "id": "blocks", "lane": "model", "col": 3, "type": "backend", "label": "Transformer x2", "sublabel": "attention + FFN" },
+    { "id": "head", "lane": "model", "col": 4, "type": "backend", "label": "Output head", "sublabel": "logits" },
+    { "id": "softmax", "lane": "decode", "col": 4, "type": "messagebus", "label": "Softmax", "sublabel": "probabilities" },
+    { "id": "pick", "lane": "decode", "col": 5, "type": "messagebus", "label": "Pick token", "sublabel": "greedy or sample" },
+    { "id": "data", "lane": "train", "col": 1, "type": "database", "label": "Training text", "sublabel": "capitals.txt" },
+    { "id": "loss", "lane": "train", "col": 3, "type": "cloud", "label": "Cross-entropy", "sublabel": "vs next token" },
+    { "id": "backward", "lane": "train", "col": 4, "type": "cloud", "label": "backward()", "sublabel": "gradients" },
+    { "id": "step", "lane": "train", "col": 5, "type": "cloud", "label": "optimizer.step()", "sublabel": "update weights" }
+  ],
+  "edges": [
+    { "id": "e-prompt", "from": "prompt", "to": "tokenizer" },
+    { "id": "e-ids", "from": "tokenizer", "to": "embed", "label": "token IDs" },
+    { "id": "e-blocks", "from": "embed", "to": "blocks" },
+    { "id": "e-head", "from": "blocks", "to": "head" },
+    { "id": "e-softmax", "from": "head", "to": "softmax", "variant": "emphasis" },
+    { "id": "e-pick", "from": "softmax", "to": "pick" },
+    { "id": "e-answer", "from": "pick", "to": "answer", "label": "<eos>: stop", "variant": "emphasis" },
+    { "id": "e-append", "from": "pick", "to": "embed", "label": "append, repeat", "variant": "dashed", "role": "return" },
+    { "id": "e-data", "from": "data", "to": "tokenizer", "label": "sentences", "variant": "dashed" },
+    { "id": "e-loss", "from": "head", "to": "loss", "label": "training only", "variant": "dashed", "role": "branch" },
+    { "id": "e-backward", "from": "loss", "to": "backward", "variant": "dashed" },
+    { "id": "e-step", "from": "backward", "to": "step", "variant": "dashed" }
+  ],
+  "cards": [
+    { "dot": "cyan", "title": "Inference", "items": ["Forward pass only, under torch.no_grad()", "One token per pass; append and repeat until <eos>"] },
+    { "dot": "rose", "title": "Training", "items": ["Same forward pass, plus loss, backward() and step()", "Weights change; inference never changes them"] }
+  ]
+}

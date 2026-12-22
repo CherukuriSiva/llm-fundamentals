@@ -1,0 +1,6 @@
+flowchart LR
+    IN["token ID: 'is'"] -->|"Embedding(11, 4)<br/>44 params"| EMB["embedding<br/>4 numbers"]
+    EMB -->|"Linear(4, 6): x W^T + b<br/>30 params"| H["hidden<br/>6 numbers"]
+    H -->|ReLU| HA["activated hidden"]
+    HA -->|"Linear(6, 11)<br/>77 params"| LOG["logits<br/>11 scores"]
+    LOG -->|softmax| P["probability of each next token"]

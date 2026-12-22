@@ -1,0 +1,5 @@
+flowchart LR
+    S["The capital of India is New Delhi"] -->|split into tokens| W["The | capital | of | India | is | New | Delhi"]
+    W -->|vocabulary lookup| I["token IDs<br/>e.g. [51, 57, 59, 26, 58, 37, 20]"]
+    I -->|row lookup in embedding matrix<br/>vocab_size x embedding_dim| V["one vector per token<br/>shape (7, embedding_dim)"]
+    V -->|"+ positional embeddings"| X["Transformer input"]

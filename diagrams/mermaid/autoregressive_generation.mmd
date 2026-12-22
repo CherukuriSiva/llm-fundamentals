@@ -1,0 +1,6 @@
+flowchart TB
+    S1["Input: The capital of India is"] -->|model| N1["Next token: New"]
+    N1 -->|append| S2["Input: The capital of India is New"]
+    S2 -->|model| N2["Next token: Delhi"]
+    N2 -->|append| S3["Input: The capital of India is New Delhi"]
+    S3 -->|model| N3["Next token: &lt;eos&gt; -> stop"]

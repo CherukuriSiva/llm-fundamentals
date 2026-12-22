@@ -1,0 +1,10 @@
+flowchart LR
+    X["token vectors x (T x d)"] --> Q["Q = x Wq<br/>what am I looking for?"]
+    X --> K["K = x Wk<br/>what do I contain?"]
+    X --> V["V = x Wv<br/>what do I share?"]
+    Q --> S["scores = Q K^T / sqrt(d)"]
+    K --> S
+    S --> M["causal mask<br/>future positions = -inf"]
+    M --> SM["softmax<br/>each row sums to 1"]
+    SM --> O["weights @ V<br/>context-aware vectors"]
+    V --> O

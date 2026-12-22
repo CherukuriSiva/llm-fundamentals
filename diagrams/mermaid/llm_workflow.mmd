@@ -1,0 +1,11 @@
+%% Complete LLM workflow: open in https://mermaid.live or any Markdown viewer with Mermaid support
+flowchart LR
+    Q["What is the capital of India?"] --> T["Tokenizer<br/>(02)"]
+    T --> IDs["Token IDs"]
+    IDs --> E["Token embeddings<br/>+ positional embeddings (03, 04)"]
+    E --> TB["Transformer blocks<br/>masked self-attention + feed-forward (06, 07)"]
+    TB --> L["Logits<br/>one score per vocab token"]
+    L --> S["Softmax -> probabilities (08)"]
+    S --> P["Pick next token<br/>greedy / sampling"]
+    P -->|"not &lt;eos&gt;: append and repeat (14)"| IDs
+    P -->|"&lt;eos&gt;"| A["Answer: New Delhi"]
